@@ -5,7 +5,7 @@ Is the 3D printing agent more reliable when it looks at an image itself, or when
 
 ## Research Progress:
 - [x] Step 1: Analyze dataset
-- [x] Step 2: Train the classifier
+- [ ] Step 2: Train the classifier
 - [ ] Step 3: Decision rules
 - [ ] Step 4: Compare the different approaches
 - [ ] Step 5: Test using unseen defects
