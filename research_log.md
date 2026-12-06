@@ -1,1 +1,36 @@
+# Research Log: 3D Printing Defects Detection
 
+### 11/16/26
+Today, I finished the first reading, "Real-time defect detection for FDM 3D printing using lightweight model deployment." From what I read, the paper mostly talks about using a computer vision model to detect defects in 3D prints in real time. It uses YOLOv8 to identify five types of defects. I found the approach they used interesting because detecting defects while printing is a useful way to help prevent wasted time and materials.
+
+### 11/19/26
+I've finished the second and third assigned readings. The second was called, "LLM-3D Print: Large Language Models to monitor and control 3D printing." This one discussed the idea of comparing direct image analysis with an agent that uses a classifier as a tool. And the third paper was called, "LLM-ADAM: A Generalizable LLM Agent Framework for Pre-Print Anomaly Detection in Additive Manufacturing." The third paper mostly focuses on using an AI agent to analyze G-code before even starting the printing process. Both of these readings helped me understand some of the different ways AI can be incorporated into 3D printing.
+
+## Week 2:
+No major progress this week due to Thanksgiving break.
+
+## Week 3:
+### 11/30/26
+
+### Dataset: FDM-3D-Printing-Defect-Dataset
+### Repository: [Additive Manufacturing Benchmark](https://huggingface.co/datasets/ppak10/Additive-Manufacturing-Benchmark?utm_source=chatgpt.com)
+
+I selected this dataset for training the image classifier. One issue I noticed with this dataset is that it does not include defect-free prints, so I will eventually need to find another source of images for that category.
+
+Here is the distribution of defects in the dataset:
+
+<img width="600" height="500" alt="Image Amounts per Defect Type" src="https://github.com/user-attachments/assets/c8ab2aca-2148-45ff-8e14-29909cc0d0fd" />
+
+
+### 12/01/26
+As established yesterday, the dataset has 1,912 images across the five categories of cracking, layer shifting, off platform, stringing, and warping. I noticed that the dataset is imbalanced, especially for off platform, which has much fewer examples. Today, I created a custom PyTorch Dataset class to handle the images and labels. The class decodes the images, converts them to RGB, applies the image transformation, and converts its defect label into a numerical value.
+
+### 12/02/26
+I began implementing the image classifier using a pretrained ResNet-18 model with weights from ImageNet. I then replaced the model's original final layer with a new layer with five outputs, corresponding to the five defect categories in the dataset. I also created separate DataLoaders for the training, validation, and testing subsets (using a batch size of 32). The training DataLoader shuffles the images between epochs, while the validation and testing DataLoaders don't. Now the classifier is set up to receive an image and produce predictions across the five defects.
+
+### 12/04/26
+Today I trained the ResNet-18 classifier for 15 epochs. I evaluated the model on the validation set after each epoch and saved the best-performing model based on validation accuracy. The results were incredibly (and suspiciously) high. Training and validation accuracy reached almost 100% and the model achieved 100% accuracy on the test set across all five defects. I also evaluated the classifier using precision, recall, and F1-score to look at its performance for each defect category. Something must have went wrong in my logic/use of the dataset which is leading to these unexpectedly high results.
+
+<img width="562" height="400" alt="image" src="https://github.com/user-attachments/assets/17c6beda-7b0d-4dda-9e66-fc6154343e24" />
+
+<img width="556" height="242" alt="image" src="https://github.com/user-attachments/assets/e6017156-64f2-4173-b160-e48fa1c462e9" />
