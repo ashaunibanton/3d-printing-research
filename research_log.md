@@ -19,7 +19,7 @@ I selected this dataset for training the image classifier. One issue I noticed w
 
 Here is the distribution of defects in the dataset:
 
-<img width="600" height="500" alt="Image Amounts per Defect Type" src="https://github.com/user-attachments/assets/c8ab2aca-2148-45ff-8e14-29909cc0d0fd" />
+![Graphed data showing the number of images per defect type](images/Images%20per%20Defect.png)
 
 
 ### 12/01/26
