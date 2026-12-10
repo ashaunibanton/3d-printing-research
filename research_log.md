@@ -31,6 +31,9 @@ I began implementing the image classifier using a pretrained ResNet-18 model wit
 ### 12/04/26
 Today I trained the ResNet-18 classifier for 15 epochs. I evaluated the model on the validation set after each epoch and saved the best-performing model based on validation accuracy. The results were incredibly (and suspiciously) high. Training and validation accuracy reached almost 100% and the model achieved 100% accuracy on the test set across all five defects. I also evaluated the classifier using precision, recall, and F1-score to look at its performance for each defect category. Something must have went wrong in my logic/use of the dataset which is leading to these unexpectedly high results.
 
-<img width="562" height="400" alt="image" src="https://github.com/user-attachments/assets/17c6beda-7b0d-4dda-9e66-fc6154343e24" />
+![Graphed data showing the number of images per defect type](images/epochs.png)
 
-<img width="556" height="242" alt="image" src="https://github.com/user-attachments/assets/e6017156-64f2-4173-b160-e48fa1c462e9" />
+![Graphed data showing the number of images per defect type](images/classification%20report.png)
+
+## 12/09/26
+I noticed that my images were not saving inside of the research log, so I went ahead and fixed that. In addition, I kept running out of GPU space while training the module, and so I resized the images to 224 x 224. I'm a bit worried that reshaping the image into a square will distort the data and the way that the model receives it, but I can fix this later. 
