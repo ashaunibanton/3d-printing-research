@@ -31,9 +31,15 @@ I began implementing the image classifier using a pretrained ResNet-18 model wit
 ### 12/04/26
 Today I trained the ResNet-18 classifier for 15 epochs. I evaluated the model on the validation set after each epoch and saved the best-performing model based on validation accuracy. The results were incredibly (and suspiciously) high. Training and validation accuracy reached almost 100% and the model achieved 100% accuracy on the test set across all five defects. I also evaluated the classifier using precision, recall, and F1-score to look at its performance for each defect category. Something must have went wrong in my logic/use of the dataset which is leading to these unexpectedly high results.
 
-![Graphed data showing the number of images per defect type](images/epochs.png)
+![Results across training epochs](images/epochs.png)
 
-![Graphed data showing the number of images per defect type](images/classification%20report.png)
+![Classification report](images/classification%20report.png)
 
-## 12/09/26
-I noticed that my images were not saving inside of the research log, so I went ahead and fixed that. In addition, I kept running out of GPU space while training the module, and so I resized the images to 224 x 224. I'm a bit worried that reshaping the image into a square will distort the data and the way that the model receives it, but I can fix this later. 
+### 12/09/26
+
+I noticed that my images were not saving inside of the research log, so I went ahead and fixed that. In addition, I kept running out of GPU memory while training the model, so I resized the images to 224 × 224. I was concerned that resizing the images into squares might distort the data and affect how the model processes them, but I decided to fix it another time if it turns out to be an issue. Afterwards, I continued evaluating the ResNet-18 classifier. I investigated the 99% accuracy obtained through the splitting and concluded that this result was too high to accurately reflect the model's ability to generalize to unseen prints. I suspect that the data leakage is occurring because the dataset consists of camera frames captured about every 30 seconds during individual prints, meaning images from the same print is likely appearing in both the training and testing sets.
+
+### 12/10/26
+
+Today, I continued my progress on fixing the accuracy problem by testing the classifier using physical print-level splitting instead of randomly splitting individual images. I found that accuracy dropped to around 60%, which proved that my previous results were likely distorted. I then removed 161 duplicate image variants ending in _original and _aug, extracted timestamps from image filenames, and grouped images into individual prints using a 10-minute gap between consecutive frames as the rule for identifying a new print. I also expanded model evaluation across multiple splits and am tracking overall accuracy, per-class performance, and confusion matrices.
+
